@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif-base: 'Source Serif 4', 'Noto Serif Sinhala', Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-sans-base: 'Plus Jakarta Sans', 'Noto Sans Sinhala', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans-base);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-base);
+}
+
+.font-ui {
+  font-family: var(--font-sans-base);
+}
+
+/* Balance display headlines without orphan trailing words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Scroll margin for anchored constitutional articles */
+[data-heading-anchor] {
+  scroll-margin-top: 6rem;
+}
+
+/* Subtle editorial drop cap for opening preamble paragraph */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif-base);
+  font-size: 3.15rem;
+  line-height: 0.85;
+  font-weight: 600;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+@media print {
+  header,
+  aside,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
