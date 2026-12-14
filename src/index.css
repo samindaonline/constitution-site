@@ -34,17 +34,14 @@
   font-family: var(--font-sans-base);
 }
 
-/* Balance display headlines without orphan trailing words */
 .text-balance {
   text-wrap: balance;
 }
 
-/* Scroll margin for anchored constitutional articles */
 [data-heading-anchor] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 6.5rem;
 }
 
-/* Subtle editorial drop cap for opening preamble paragraph */
 .editorial-dropcap::first-letter {
   font-family: var(--font-serif-base);
   font-size: 3.15rem;
@@ -55,7 +52,37 @@
   margin-top: 0.25rem;
 }
 
+/* Refined thin scrollbar for reader sidebars */
+.reader-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.reader-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.reader-scroll::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+
+.reader-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 22mm 20mm;
+}
+
 @media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    font-size: 11pt;
+  }
+
   header,
   aside,
   nav,
@@ -63,8 +90,35 @@
   .no-print {
     display: none !important;
   }
+
   main {
     max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  blockquote,
+  table,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

@@ -4,8 +4,17 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function normalizeBase(raw?: string): string {
+  if (!raw || raw.trim() === '' || raw.trim() === '/') return '/';
+  const trimmed = raw.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
+
 export default defineConfig(() => {
+  const basePath = normalizeBase(process.env.VITE_BASE_PATH);
+
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
@@ -28,7 +37,7 @@ export default defineConfig(() => {
         },
       },
       {
-        name: 'generate-constitution-sitemap',
+        name: 'github-pages-and-sitemap',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -59,17 +68,36 @@ export default defineConfig(() => {
             }
           }
 
-          const baseUrl = (process.env.APP_URL || 'https://example.com').replace(/\/$/, '');
+          const rawSite = (process.env.SITE_URL || process.env.APP_URL || 'https://example.com').replace(
+            /\/+$/,
+            ''
+          );
+          const trimmedBase = basePath === '/' ? '' : basePath.slice(0, -1);
+          const siteBaseUrl =
+            trimmedBase && !rawSite.endsWith(trimmedBase) ? `${rawSite}${trimmedBase}` : rawSite;
+
           const today = new Date().toISOString().split('T')[0];
           const urls = Array.from(slugs)
             .map(
               (route) =>
-                `  <url>\n    <loc>${baseUrl}/${route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
+                `  <url>\n    <loc>${siteBaseUrl}/${route}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
             )
             .join('\n');
 
           const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
           fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf-8');
+
+          const robots = `User-agent: *\nAllow: /\n\nSitemap: ${siteBaseUrl}/sitemap.xml\n`;
+          fs.writeFileSync(path.join(distDir, 'robots.txt'), robots, 'utf-8');
+
+          // GitHub Pages SPA deep-link fallback: serve the app shell for unknown routes
+          const indexPath = path.join(distDir, 'index.html');
+          if (fs.existsSync(indexPath)) {
+            fs.copyFileSync(indexPath, path.join(distDir, '404.html'));
+          }
+
+          // Disable Jekyll processing so assets and directories load cleanly
+          fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf-8');
         },
       },
     ],

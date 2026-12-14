@@ -31,14 +31,14 @@ export function Footer() {
         };
 
   return (
-    <footer className="border-t border-[#E7E2D8] dark:border-[#292522] bg-[#FBF9F5] dark:bg-[#121110] transition-colors mt-auto">
+    <footer className="border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#09090B] transition-colors mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <p className="font-editorial text-base font-semibold text-[#1C1917] dark:text-[#F2EFE9]">
+            <p className="font-editorial text-base font-semibold text-zinc-950 dark:text-zinc-50">
               {edition.metadata.author}
             </p>
-            <p className="text-xs text-[#57534E] dark:text-[#A8A29E] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{edition.metadata.documentLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
@@ -53,23 +53,23 @@ export function Footer() {
                 </>
               )}
             </p>
-            <p className="text-xs text-[#78716C] dark:text-[#78716C]">{labels.note}</p>
+            <p className="text-xs text-zinc-400 dark:text-zinc-500">{labels.note}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm">
-            <nav aria-label="Footer Navigation" className="flex items-center gap-5 text-[#57534E] dark:text-[#A8A29E]">
-              <Link to="/" className="hover:text-[#1C1917] dark:hover:text-[#F2EFE9] transition-colors whitespace-nowrap">
+            <nav aria-label="Footer Navigation" className="flex items-center gap-5 text-zinc-600 dark:text-zinc-400">
+              <Link to="/" className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors whitespace-nowrap">
                 {labels.home}
               </Link>
               <Link
                 to="/constitution"
-                className="hover:text-[#1C1917] dark:hover:text-[#F2EFE9] transition-colors whitespace-nowrap"
+                className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors whitespace-nowrap"
               >
                 {labels.constitution}
               </Link>
               <Link
                 to="/about"
-                className="hover:text-[#1C1917] dark:hover:text-[#F2EFE9] transition-colors whitespace-nowrap"
+                className="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors whitespace-nowrap"
               >
                 {labels.about}
               </Link>
@@ -79,15 +79,15 @@ export function Footer() {
               <div
                 role="group"
                 aria-label={labels.editionSwitch}
-                className="inline-flex items-center p-1 bg-[#F3EFE8] dark:bg-[#1C1A18] border border-[#E7E2D8] dark:border-[#292522] rounded-md"
+                className="inline-flex items-center p-1 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg"
               >
                 <button
                   type="button"
                   onClick={() => dispatch(setLanguage('en'))}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer whitespace-nowrap ${
                     language === 'en'
-                      ? 'bg-white dark:bg-[#2A2724] text-[#1C1917] dark:text-[#F2EFE9] shadow-xs'
-                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F2EFE9]'
+                      ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50'
                   }`}
                 >
                   English
@@ -95,10 +95,10 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => dispatch(setLanguage('si'))}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer whitespace-nowrap ${
                     language === 'si'
-                      ? 'bg-white dark:bg-[#2A2724] text-[#1C1917] dark:text-[#F2EFE9] shadow-xs'
-                      : 'text-[#57534E] dark:text-[#A8A29E] hover:text-[#1C1917] dark:hover:text-[#F2EFE9]'
+                      ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50'
                   }`}
                 >
                   සිංහල

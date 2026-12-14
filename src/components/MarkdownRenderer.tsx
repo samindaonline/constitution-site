@@ -1,4 +1,4 @@
-import { Check, Link2 } from 'lucide-react';
+import { Check, Link2, Share2 } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { useNavigate } from 'react-router-dom';
@@ -8,14 +8,16 @@ import {
   findReferenceTarget,
   resolveCrossReference,
 } from '@/src/lib/constitutionParser';
+import { buildPublicUrl } from '@/src/lib/urlUtils';
 import { useAppDispatch, useAppSelector } from '@/src/store';
-import { setCopiedAnchorId } from '@/src/store/uiSlice';
+import { openShareModal, setCopiedAnchorId, type ReaderFontSize } from '@/src/store/uiSlice';
 import type { ConstitutionEdition, ConstitutionSection } from '@/src/types/constitution';
 
 interface MarkdownRendererProps {
   section: ConstitutionSection;
   edition: ConstitutionEdition;
   highlightTerm?: string;
+  fontSize?: ReaderFontSize;
 }
 
 function extractNodeText(node: ReactNode): string {
@@ -28,18 +30,41 @@ function extractNodeText(node: ReactNode): string {
   return '';
 }
 
-const REFERENCE_PATTERN = /\b((?:Article|වගන්තිය)\s+\d+|(?:Chapter|පරිච්ඡේදය)\s+[IVXLC]+|(?:Schedule|උපලේඛනය)\s+[IVXLC]+)\b/g;
+function extractArticleExcerpt(markdown: string, headingText: string): string {
+  const escaped = headingText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`#{2,3}\\s+${escaped}\\s*\\n+([\\s\\S]*?)(?=\\n#{1,3}\\s|$)`);
+  const match = markdown.match(regex);
+  if (!match) return '';
+  const cleaned = match[1]
+    .replace(/[*_`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length > 220 ? cleaned.slice(0, 217).trim() + '…' : cleaned;
+}
 
-export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRendererProps) {
+const REFERENCE_PATTERN =
+  /\b((?:Article|වගන්තිය)\s+\d+|(?:Chapter|පරිච්ඡේදය)\s+[IVXLC]+|(?:Schedule|උපලේඛනය)\s+[IVXLC]+)\b/g;
+
+const FONT_SIZE_CLASSES: Record<ReaderFontSize, string> = {
+  sm: 'text-[15.5px] leading-[1.75]',
+  md: 'text-[17px] sm:text-[17.5px] leading-[1.8]',
+  lg: 'text-[18.5px] sm:text-[19.5px] leading-[1.85]',
+};
+
+export function MarkdownRenderer({
+  section,
+  edition,
+  highlightTerm,
+  fontSize = 'md',
+}: MarkdownRendererProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const copiedAnchorId = useAppSelector((state) => state.ui.copiedAnchorId);
 
-  // Track heading IDs deterministically in render order matching parser
   const seenIds = new Map<string, number>();
 
   const copyHeadingLink = async (id: string) => {
-    const url = `${window.location.origin}/constitution/${section.slug}#${id}`;
+    const url = buildPublicUrl(`/constitution/${section.slug}#${id}`);
     try {
       await navigator.clipboard.writeText(url);
       dispatch(setCopiedAnchorId(id));
@@ -52,14 +77,25 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
     }
   };
 
+  const handleShareArticle = (headingText: string, id: string) => {
+    const excerpt = extractArticleExcerpt(section.markdown, headingText) || section.plainText.slice(0, 200);
+    dispatch(
+      openShareModal({
+        sectionSlug: section.slug,
+        headingId: id,
+        title: headingText,
+        sectionTitle: section.title,
+        excerpt,
+      })
+    );
+  };
+
   const renderInteractiveText = (text: string): ReactNode => {
-    // 1. Split by constitutional cross-references (Article N, Chapter IV, Schedule II)
     const parts = text.split(REFERENCE_PATTERN);
 
     return parts.map((part, idx) => {
       if (!part) return null;
 
-      // Check if part matches a cross-reference
       if (/^(?:Article|වගන්තිය|Chapter|පරිච්ඡේදය|Schedule|උපලේඛනය)\s+/i.test(part)) {
         const target = findReferenceTarget(part, edition);
         if (target && (target.sectionSlug !== section.slug || target.headingId)) {
@@ -71,7 +107,7 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
               key={`ref-${idx}`}
               type="button"
               onClick={() => navigate(dest)}
-              className="text-[#1E3A8A] dark:text-[#60A5FA] underline decoration-[#1E3A8A]/35 dark:decoration-[#60A5FA]/40 underline-offset-4 hover:decoration-[#1E3A8A] dark:hover:decoration-[#60A5FA] transition-colors cursor-pointer font-inherit"
+              className="text-blue-700 dark:text-blue-400 underline decoration-blue-600/35 dark:decoration-blue-400/40 underline-offset-4 hover:decoration-blue-700 dark:hover:decoration-blue-300 transition-colors cursor-pointer font-inherit"
             >
               {part}
             </button>
@@ -79,7 +115,6 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
         }
       }
 
-      // 2. Highlight search term if active
       if (highlightTerm && highlightTerm.trim()) {
         const terms = highlightTerm
           .trim()
@@ -95,7 +130,7 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
                 terms.some((t) => new RegExp(`^${t}$`, 'i').test(sp)) ? (
                   <mark
                     key={j}
-                    className="bg-[#1E3A8A]/15 dark:bg-[#60A5FA]/25 text-[#1C1917] dark:text-[#F2EFE9] px-0.5 rounded-xs"
+                    className="bg-blue-600/15 dark:bg-blue-400/25 text-zinc-950 dark:text-zinc-50 px-0.5 rounded-xs"
                   >
                     {sp}
                   </mark>
@@ -129,7 +164,9 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
   };
 
   return (
-    <div className="font-editorial text-[17px] leading-[1.8] text-[#1C1917] dark:text-[#EAE6DF] dark:tracking-[0.008em] space-y-5">
+    <div
+      className={`font-editorial ${FONT_SIZE_CLASSES[fontSize]} text-zinc-800 dark:text-zinc-200 dark:tracking-[0.008em] space-y-5 transition-[font-size] duration-150`}
+    >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -141,25 +178,37 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
               <h2
                 id={id}
                 data-heading-anchor
-                className="group font-editorial text-2xl sm:text-[26px] font-semibold text-[#1C1917] dark:text-[#F2EFE9] pt-8 pb-2 border-b border-[#E7E2D8] dark:border-[#292522] flex items-baseline justify-between gap-3 leading-snug"
+                className="group font-editorial text-xl sm:text-2xl lg:text-[26px] font-semibold text-zinc-950 dark:text-zinc-50 pt-8 sm:pt-9 pb-2.5 border-b border-zinc-200 dark:border-zinc-800 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 leading-snug"
               >
-                <span>{text}</span>
-                <button
-                  type="button"
-                  onClick={() => copyHeadingLink(id)}
-                  aria-label={`Copy link to ${text}`}
-                  title={isCopied ? 'Link copied' : 'Copy link to section'}
-                  className="no-print font-ui shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#78716C] hover:text-[#1E3A8A] dark:hover:text-[#60A5FA] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer rounded"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                      <span className="text-emerald-700 dark:text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                </button>
+                <span className="min-w-0">{text}</span>
+                <div className="no-print font-ui shrink-0 flex items-center gap-1 sm:opacity-65 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                  <button
+                    type="button"
+                    onClick={() => copyHeadingLink(id)}
+                    aria-label={`Copy link to ${text}`}
+                    title={isCopied ? 'Link copied' : 'Copy link to article'}
+                    className="h-8 px-2 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer rounded-md"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                        <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                      </>
+                    ) : (
+                      <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleShareArticle(text, id)}
+                    aria-label={`Share ${text}`}
+                    title={`Share ${text}`}
+                    className="h-8 px-2 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer rounded-md"
+                  >
+                    <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Share</span>
+                  </button>
+                </div>
               </h2>
             );
           },
@@ -171,28 +220,39 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
               <h3
                 id={id}
                 data-heading-anchor
-                className="group font-editorial text-xl font-semibold text-[#1C1917] dark:text-[#F2EFE9] pt-6 pb-1 flex items-baseline justify-between gap-3"
+                className="group font-editorial text-lg sm:text-xl font-semibold text-zinc-950 dark:text-zinc-50 pt-6 pb-1 flex items-center justify-between gap-3"
               >
-                <span>{text}</span>
-                <button
-                  type="button"
-                  onClick={() => copyHeadingLink(id)}
-                  aria-label={`Copy link to ${text}`}
-                  title={isCopied ? 'Link copied' : 'Copy link to section'}
-                  className="no-print font-ui shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#78716C] hover:text-[#1E3A8A] dark:hover:text-[#60A5FA] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer rounded"
-                >
-                  {isCopied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                  ) : (
-                    <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                </button>
+                <span className="min-w-0">{text}</span>
+                <div className="no-print font-ui shrink-0 flex items-center gap-1 sm:opacity-65 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                  <button
+                    type="button"
+                    onClick={() => copyHeadingLink(id)}
+                    aria-label={`Copy link to ${text}`}
+                    title={isCopied ? 'Link copied' : 'Copy link to section'}
+                    className="h-8 px-2 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer rounded-md"
+                  >
+                    {isCopied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    ) : (
+                      <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleShareArticle(text, id)}
+                    aria-label={`Share ${text}`}
+                    title={`Share ${text}`}
+                    className="h-8 px-2 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer rounded-md"
+                  >
+                    <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </h3>
             );
           },
           p: ({ children }) => (
             <p
-              className={`text-[#292524] dark:text-[#E5E0D8] ${
+              className={`text-zinc-700 dark:text-zinc-300 ${
                 section.category === 'preamble' ? 'first-of-type:editorial-dropcap' : ''
               }`}
             >
@@ -200,43 +260,43 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
             </p>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal pl-6 space-y-2.5 text-[#292524] dark:text-[#E5E0D8] marker:text-[#57534E] dark:marker:text-[#A8A29E] marker:font-ui marker:text-sm marker:tabular-nums">
+            <ol className="list-decimal pl-5 sm:pl-6 space-y-2.5 text-zinc-700 dark:text-zinc-300 marker:text-zinc-500 dark:marker:text-zinc-400 marker:font-ui marker:text-sm marker:tabular-nums">
               {children}
             </ol>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc pl-6 space-y-2 text-[#292524] dark:text-[#E5E0D8] marker:text-[#78716C]">
+            <ul className="list-disc pl-5 sm:pl-6 space-y-2 text-zinc-700 dark:text-zinc-300 marker:text-zinc-400">
               {children}
             </ul>
           ),
           li: ({ children }) => <li className="pl-1">{transformChildren(children)}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="my-8 py-6 px-4 sm:px-8 border-y border-[#D6CEBE] dark:border-[#36322D] bg-[#F3EFE8]/40 dark:bg-[#1C1A18]/50 text-lg sm:text-xl italic text-[#1C1917] dark:text-[#F2EFE9] leading-relaxed space-y-3">
+            <blockquote className="my-7 sm:my-8 py-5 sm:py-6 px-4 sm:px-8 border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 rounded-md text-base sm:text-lg lg:text-xl italic text-zinc-900 dark:text-zinc-100 leading-relaxed space-y-3">
               {children}
             </blockquote>
           ),
           strong: ({ children }) => (
-            <strong className="font-semibold text-[#1C1917] dark:text-[#F2EFE9]">
+            <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
               {transformChildren(children)}
             </strong>
           ),
           em: ({ children }) => <em className="italic">{children}</em>,
-          hr: () => <hr className="my-8 border-0 border-t border-[#E7E2D8] dark:border-[#292522]" />,
+          hr: () => <hr className="my-8 border-0 border-t border-zinc-200 dark:border-zinc-800" />,
           table: ({ children }) => (
-            <div className="my-6 overflow-x-auto border border-[#E7E2D8] dark:border-[#292522] rounded-md">
-              <table className="w-full text-left border-collapse font-ui text-sm">{children}</table>
+            <div className="my-6 max-w-full overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-lg">
+              <table className="w-full text-left border-collapse font-ui text-xs sm:text-sm">{children}</table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-[#F3EFE8] dark:bg-[#1C1A18] border-b border-[#E7E2D8] dark:border-[#292522]">
+            <thead className="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
               {children}
             </thead>
           ),
           th: ({ children }) => (
-            <th className="px-4 py-2.5 font-semibold text-[#1C1917] dark:text-[#F2EFE9]">{children}</th>
+            <th className="px-3 sm:px-4 py-2.5 font-semibold text-zinc-950 dark:text-zinc-50">{children}</th>
           ),
           td: ({ children }) => (
-            <td className="px-4 py-2.5 border-t border-[#E7E2D8] dark:border-[#292522] text-[#292524] dark:text-[#E5E0D8]">
+            <td className="px-3 sm:px-4 py-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
               {transformChildren(children)}
             </td>
           ),
@@ -251,7 +311,7 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
                   <button
                     type="button"
                     onClick={() => navigate(dest)}
-                    className="text-[#1E3A8A] dark:text-[#60A5FA] underline underline-offset-4 hover:opacity-80 cursor-pointer"
+                    className="text-blue-700 dark:text-blue-400 underline underline-offset-4 hover:opacity-80 cursor-pointer"
                   >
                     {children}
                   </button>
@@ -263,14 +323,14 @@ export function MarkdownRenderer({ section, edition, highlightTerm }: MarkdownRe
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1E3A8A] dark:text-[#60A5FA] underline underline-offset-4 hover:opacity-80"
+                className="text-blue-700 dark:text-blue-400 underline underline-offset-4 hover:opacity-80"
               >
                 {children}
               </a>
             );
           },
           code: ({ children }) => (
-            <code className="font-mono text-sm px-1.5 py-0.5 rounded bg-[#F3EFE8] dark:bg-[#1C1A18] text-[#1C1917] dark:text-[#F2EFE9]">
+            <code className="font-mono text-xs sm:text-sm px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 break-words">
               {children}
             </code>
           ),
