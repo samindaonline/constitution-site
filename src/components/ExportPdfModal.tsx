@@ -36,7 +36,7 @@ export function ExportPdfModal() {
       try {
         if (printScope === 'full') {
           exportFullConstitutionPdf(edition);
-        } else {
+        } else if (activeSection) {
           exportSectionPdf(activeSection, edition);
         }
       } finally {
@@ -93,7 +93,7 @@ export function ExportPdfModal() {
     {
       value: 'section',
       title: copy.currentChapter,
-      detail: activeSection.title,
+      detail: activeSection?.title ?? '',
       icon: FileText,
     },
     {
