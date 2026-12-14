@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#09090B" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#27272A" stroke-width="2" />
+  <!-- Open Charter Book & Pillar Emblem -->
+  <path
+    d="M16 19.5C16 18.12 17.12 17 18.5 17H28.5C30.43 17 32 18.57 32 20.5V46.5C32 44.84 30.66 43.5 29 43.5H18.5C17.12 43.5 16 42.38 16 41V19.5Z"
+    fill="#FAFAFA"
+  />
+  <path
+    d="M48 19.5C48 18.12 46.88 17 45.5 17H35.5C33.57 17 32 18.57 32 20.5V46.5C32 44.84 33.34 43.5 35 43.5H45.5C46.88 43.5 48 42.38 48 41V19.5Z"
+    fill="#E4E4E7"
+  />
+  <!-- Center Spine Accent -->
+  <rect x="31" y="19" width="2" height="27" rx="1" fill="#2563EB" />
+  <!-- Subtle Article Lines -->
+  <rect x="20" y="23" width="8" height="2" rx="1" fill="#2563EB" />
+  <rect x="20" y="28" width="8" height="2" rx="1" fill="#71717A" />
+  <rect x="20" y="33" width="6" height="2" rx="1" fill="#71717A" />
+  <rect x="36" y="23" width="8" height="2" rx="1" fill="#27272A" />
+  <rect x="36" y="28" width="8" height="2" rx="1" fill="#52525B" />
+  <rect x="36" y="33" width="6" height="2" rx="1" fill="#52525B" />
+  <!-- Bottom Ribbon Rule -->
+  <rect x="22" y="50" width="20" height="2.5" rx="1.25" fill="#2563EB" />
+</svg>
