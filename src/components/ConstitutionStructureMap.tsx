@@ -147,7 +147,7 @@ export function ConstitutionStructureMap({ edition }: ConstitutionStructureMapPr
         heading: 'ව්‍යවස්ථා ධූරාවලි සිතියම',
         subtitle:
           'මූලික වටිනාකම්, තේමාත්මක කුළුණු, පරිච්ඡේද සහ වගන්ති අතර සම්බන්ධතාව දෘශ්‍යමානව ගවේෂණය කරන්න.',
-        rootLabel: 'මූල රාමුව',
+        rootLabel: 'සෑම්ගේ සංග්‍රහය',
         pillarsLabel: 'තේමාත්මක කුළුණු',
         chaptersLabel: 'අදාළ පරිච්ඡේද සහ කොටස්',
         inspectorLabel: 'තෝරාගත් කොටසේ වගන්ති',
@@ -158,10 +158,10 @@ export function ConstitutionStructureMap({ edition }: ConstitutionStructureMapPr
         noHeadings: 'මෙම කොටසේ උප වගන්ති නොමැත — කෙලින්ම කියවීමට පිවිසෙන්න.',
       }
     : {
-        heading: 'Interactive Constitutional Architecture',
+        heading: 'Interactive Architecture of the Code',
         subtitle:
           'Explore how foundational values branch into thematic pillars, chapters, and individual articles.',
-        rootLabel: 'Charter Core',
+        rootLabel: 'Code of Sam',
         pillarsLabel: '1. Governance Pillars',
         chaptersLabel: '2. Connected Sections',
         inspectorLabel: '3. Articles & Principles',

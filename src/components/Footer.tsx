@@ -12,8 +12,9 @@ export function Footer() {
   const labels =
     language === 'si'
       ? {
+          brand: 'සෑම්ගේ සංග්‍රහය (Code of Sam)',
           home: 'මුල් පිටුව',
-          constitution: 'ආණ්ඩුක්‍රම ව්‍යවස්ථාව',
+          constitution: 'සංග්‍රහය',
           about: 'පිළිබඳව',
           version: 'අනුවාදය',
           effective: 'බලාත්මක දිනය',
@@ -21,8 +22,9 @@ export function Footer() {
           note: 'මෙම පොදු සංස්කරණය සත්‍ය Markdown මූලාශ්‍ර ලේඛනවලින් සෘජුවම ප්‍රකාශයට පත් කෙරේ.',
         }
       : {
+          brand: 'Code of Sam',
           home: 'Home',
-          constitution: 'Constitution',
+          constitution: 'The Code',
           about: 'About',
           version: 'Version',
           effective: 'Effective',
@@ -36,7 +38,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <p className="font-editorial text-base font-semibold text-zinc-950 dark:text-zinc-50">
-              {edition.metadata.author}
+              {labels.brand} · {edition.metadata.author.replace(/Mahamarakkalage\s+/gi, '').replace(/මහාමාරක්කලගේ\s+/g, '')}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{edition.metadata.documentLabel}</span>

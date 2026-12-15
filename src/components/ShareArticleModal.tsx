@@ -37,8 +37,11 @@ export function ShareArticleModal() {
       )
     : '';
 
+  const isSi = language === 'si';
+  const brandTitle = isSi ? 'සෑම්ගේ සංග්‍රහය' : 'Code of Sam';
+
   const formattedCitation = shareTarget
-    ? `${shareTarget.title}\n${shareTarget.sectionTitle}\n\n"${shareTarget.excerpt}"\n\n— ${edition.metadata.title} (v${edition.metadata.version})\n${shareUrl}`
+    ? `${shareTarget.title}\n${shareTarget.sectionTitle}\n\n"${shareTarget.excerpt}"\n\n— ${brandTitle} (${edition.metadata.title}, v${edition.metadata.version})\n${shareUrl}`
     : '';
 
   const copyText = async (text: string, type: 'link' | 'citation') => {
@@ -57,7 +60,7 @@ export function ShareArticleModal() {
     if (!shareTarget || !canNativeShare) return;
     try {
       await navigator.share({
-        title: `${shareTarget.title} — ${edition.metadata.documentLabel}`,
+        title: `${shareTarget.title} — ${brandTitle}`,
         text: shareTarget.excerpt,
         url: shareUrl,
       });
@@ -66,7 +69,6 @@ export function ShareArticleModal() {
     }
   };
 
-  const isSi = language === 'si';
   const labels = isSi
     ? {
         heading: 'වගන්තිය හෝ කොටස බෙදාගන්න',
@@ -89,7 +91,7 @@ export function ShareArticleModal() {
 
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(
-    shareTarget ? `${shareTarget.title} — ${edition.metadata.documentLabel}` : ''
+    shareTarget ? `${shareTarget.title} — ${brandTitle}` : ''
   );
 
   const shareChannels = [

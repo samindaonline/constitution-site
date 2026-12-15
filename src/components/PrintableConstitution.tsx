@@ -29,8 +29,11 @@ export function PrintableConstitution() {
             {edition.metadata.version} · {edition.metadata.status}
           </p>
           <h1 className="text-4xl font-semibold tracking-tight leading-tight text-zinc-950 max-w-xl mx-auto">
-            {edition.metadata.title}
+            {isSi ? 'සෑම්ගේ සංග්‍රහය' : 'Code of Sam'}
           </h1>
+          <p className="text-lg font-medium text-zinc-700 max-w-xl mx-auto">
+            {edition.metadata.title}
+          </p>
           <div className="w-16 h-0.5 bg-blue-700 mx-auto" />
           {edition.preambleExcerpt[0] && (
             <p className="text-base italic text-zinc-600 max-w-lg mx-auto leading-relaxed pt-4">

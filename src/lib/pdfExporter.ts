@@ -91,16 +91,21 @@ class ConstitutionPdfBuilder {
 
     // Main Title
     this.doc.setFont('times', 'bold');
-    this.doc.setFontSize(26);
+    this.doc.setFontSize(30);
     this.doc.setTextColor(24, 24, 27);
+    this.doc.text('CODE OF SAM', centerX, 74, { align: 'center' });
+
+    this.doc.setFont('times', 'normal');
+    this.doc.setFontSize(14);
+    this.doc.setTextColor(82, 82, 91);
     const titleLines = this.doc.splitTextToSize(
       sanitizeForPdfFont(edition.metadata.title),
       CONTENT_WIDTH - 12
     );
-    let titleY = 74;
+    let titleY = 88;
     for (const line of titleLines) {
       this.doc.text(line, centerX, titleY, { align: 'center' });
-      titleY += 11;
+      titleY += 8;
     }
 
     // Accent bar
@@ -462,7 +467,7 @@ class ConstitutionPdfBuilder {
       this.doc.setFontSize(8);
       this.doc.setTextColor(140, 140, 148);
       this.doc.text(
-        sanitizeForPdfFont(`${edition.metadata.documentLabel} · v${edition.metadata.version}`),
+        sanitizeForPdfFont(`Code of Sam · v${edition.metadata.version}`),
         MARGIN_X,
         14
       );
@@ -495,7 +500,7 @@ export function exportSectionPdf(section: ConstitutionSection, edition: Constitu
   const builder = new ConstitutionPdfBuilder();
   builder.renderSection(section, edition, false);
   builder.finalizeHeadersAndFooters(edition, false);
-  builder.save(`constitution-${section.slug}-v${edition.metadata.version}.pdf`);
+  builder.save(`code-of-sam-${section.slug}-v${edition.metadata.version}.pdf`);
 }
 
 export function exportFullConstitutionPdf(edition: ConstitutionEdition) {
@@ -517,5 +522,5 @@ export function exportFullConstitutionPdf(edition: ConstitutionEdition) {
 
   builder.fillTocPages(tocPageNumbers, tocEntries);
   builder.finalizeHeadersAndFooters(edition, true);
-  builder.save(`personal-constitution-v${edition.metadata.version}.pdf`);
+  builder.save(`code-of-sam-v${edition.metadata.version}.pdf`);
 }

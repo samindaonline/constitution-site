@@ -12,12 +12,12 @@ export function AboutPage() {
   useDocumentMeta({
     title:
       language === 'si'
-        ? `පිළිබඳව — ${edition.metadata.documentLabel}`
-        : `About — ${edition.metadata.title}`,
+        ? `පිළිබඳව — සෑම්ගේ සංග්‍රහය`
+        : `About — Code of Sam`,
     description:
       language === 'si'
-        ? 'මෙම පුද්ගලික ආණ්ඩුක්‍රම ව්‍යවස්ථාවේ අරමුණ, ව්‍යුහය, සංශෝධන ක්‍රමවේදය සහ ප්‍රකාශන ක්‍රමය පිළිබඳ විස්තර.'
-        : `Background, purpose, normative hierarchy, and amendment framework of the ${edition.metadata.title}.`,
+        ? 'සෑම්ගේ සංග්‍රහයේ (පුද්ගලික ආණ්ඩුක්‍රම ව්‍යවස්ථාව) අරමුණ, ව්‍යුහය, සංශෝධන ක්‍රමවේදය සහ ප්‍රකාශන ක්‍රමය පිළිබඳ විස්තර.'
+        : `Background, purpose, normative hierarchy, and amendment framework of the Code of Sam (${edition.metadata.title}).`,
     lang: language,
   });
 
@@ -37,7 +37,7 @@ export function AboutPage() {
             {isSi ? 'පසුබිම සහ පාලන රාමුව' : 'Background & Constitutional Architecture'}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 text-balance">
-            {isSi ? 'මෙම ආණ්ඩුක්‍රම ව්‍යවස්ථාව පිළිබඳව' : 'About This Constitution'}
+            {isSi ? 'සෑම්ගේ සංග්‍රහය පිළිබඳව' : 'About the Code of Sam'}
           </h1>
           <p className="font-editorial text-lg leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
             {isSi

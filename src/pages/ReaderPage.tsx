@@ -94,7 +94,7 @@ export function ReaderPage() {
   }, [edition.sections, sidebarFilter]);
 
   useDocumentMeta({
-    title: `${currentSection.title} — ${edition.metadata.documentLabel}`,
+    title: `${currentSection.title} — ${language === 'si' ? 'සෑම්ගේ සංග්‍රහය' : 'Code of Sam'}`,
     description: currentSection.plainText.slice(0, 155) + '…',
     lang: language,
   });
@@ -222,7 +222,7 @@ export function ReaderPage() {
     language === 'si'
       ? {
           home: 'මුල් පිටුව',
-          constitution: 'ආණ්ඩුක්‍රම ව්‍යවස්ථාව',
+          constitution: 'සෑම්ගේ සංග්‍රහය',
           contents: 'පරිච්ඡේද සහ වගන්ති',
           onThisPage: 'මෙම කොටසේ අන්තර්ගතය',
           previous: 'පෙර කොටස',
@@ -242,7 +242,7 @@ export function ReaderPage() {
         }
       : {
           home: 'Home',
-          constitution: 'Constitution',
+          constitution: 'Code of Sam',
           contents: 'Chapters & Articles',
           onThisPage: 'In this section',
           previous: 'Previous',

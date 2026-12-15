@@ -19,17 +19,17 @@ export function Header() {
   const labels =
     language === 'si'
       ? {
-          brand: 'පුද්ගලික ව්‍යවස්ථාව',
+          brand: 'සෑම්ගේ සංග්‍රහය',
           home: 'මුල් පිටුව',
-          constitution: 'ව්‍යවස්ථාව',
+          constitution: 'සංග්‍රහය',
           about: 'පිළිබඳව',
           search: 'සොයන්න',
           menu: 'මෙනුව',
         }
       : {
-          brand: 'Personal Constitution',
+          brand: 'Code of Sam',
           home: 'Home',
-          constitution: 'Constitution',
+          constitution: 'The Code',
           about: 'About',
           search: 'Search',
           menu: 'Menu',

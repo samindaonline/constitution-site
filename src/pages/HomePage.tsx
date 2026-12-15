@@ -7,26 +7,35 @@ import { getAvailableLanguages, getEdition } from '@/src/lib/constitutionParser'
 import { useAppDispatch, useAppSelector } from '@/src/store';
 import { openExportModal, openSearch, setLanguage } from '@/src/store/uiSlice';
 
+function stripFamilyPrefix(text: string): string {
+  return text.replace(/Mahamarakkalage\s+/gi, '').replace(/මහාමාරක්කලගේ\s+/g, '');
+}
+
 export function HomePage() {
   const dispatch = useAppDispatch();
   const language = useAppSelector((state) => state.ui.language);
   const edition = getEdition(language);
   const availableLanguages = getAvailableLanguages();
+  const displayTitle = stripFamilyPrefix(edition.metadata.title);
 
   useDocumentMeta({
-    title: `${edition.metadata.title} — Public Digital Edition`,
+    title:
+      language === 'si'
+        ? 'සෑම්ගේ සංග්‍රහය (Code of Sam) — පොදු සංස්කරණය'
+        : 'Code of Sam — Public Digital Edition',
     description:
       language === 'si'
-        ? `${edition.metadata.title} (අනුවාදය ${edition.metadata.version}). පරිච්ඡේද, වගන්ති සහ සම්පූර්ණ පෙළ සෙවුම සමඟ කියවන්න.`
-        : `Read the complete ${edition.metadata.title} (Version ${edition.metadata.version}) with structured chapter navigation and full-text search.`,
+        ? `සෑම්ගේ සංග්‍රහය (${displayTitle}, අනුවාදය ${edition.metadata.version}). පරිච්ඡේද, වගන්ති සහ සම්පූර්ණ පෙළ සෙවුම සමඟ කියවන්න.`
+        : `Read the Code of Sam (${displayTitle}, Version ${edition.metadata.version}) with structured chapter navigation and full-text search.`,
     lang: language,
   });
 
   const copy =
     language === 'si'
       ? {
-          kicker: `${edition.metadata.documentLabel} · අනුවාදය ${edition.metadata.version} · ${edition.metadata.status}`,
-          readCta: 'ආණ්ඩුක්‍රම ව්‍යවස්ථාව කියවන්න',
+          title: 'සෑම්ගේ සංග්‍රහය',
+          kicker: `Code of Sam · ${edition.metadata.documentLabel} · අනුවාදය ${edition.metadata.version} · ${edition.metadata.status}`,
+          readCta: 'සෑම්ගේ සංග්‍රහය කියවන්න',
           aboutCta: 'ව්‍යුහය සහ අරමුණ',
           searchCta: 'පෙළ සොයන්න',
           exportCta: 'PDF බාගත කරන්න',
@@ -37,14 +46,15 @@ export function HomePage() {
           purposeHeading: 'අරමුණ සහ පදනම',
           valuesHeading: 'මූලික වටිනාකම් හතර',
           valuesSubtitle: 'වගන්තිය 9 සිට 13 දක්වා ප්‍රමුඛතා අනුපිළිවෙලින් පිහිටුවා ඇති මූලධර්ම.',
-          structureHeading: 'ආණ්ඩුක්‍රම ව්‍යවස්ථා ව්‍යුහය',
+          structureHeading: 'සෑම්ගේ සංග්‍රහයේ ව්‍යුහය',
           structureSubtitle: 'සෑම පරිච්ඡේදයක්ම, උපලේඛනයක්ම සහ පදමාලාවම සෘජුවම ප්‍රවේශ වන්න.',
           articlesLabel: 'වගන්ති',
           minRead: 'මිනිත්තු කියවීම',
         }
       : {
+          title: 'Code of Sam',
           kicker: `${edition.metadata.documentLabel} · Version ${edition.metadata.version} · ${edition.metadata.status}`,
-          readCta: 'Read the Constitution',
+          readCta: 'Read the Code of Sam',
           aboutCta: 'Purpose & Governance',
           searchCta: 'Search Full Text',
           exportCta: 'Download PDF',
@@ -56,18 +66,19 @@ export function HomePage() {
           valuesHeading: 'Core Constitutional Values',
           valuesSubtitle:
             'Established in order of priority under Chapter II (Articles 9–13) as the highest non-legal norm of personal conduct.',
-          structureHeading: 'Structure of the Constitution',
+          structureHeading: 'Structure of the Code of Sam',
           structureSubtitle:
             'Automatically indexed from the canonical Markdown source documents. Select any section to begin reading.',
           articlesLabel: 'Articles',
           minRead: 'min read',
         };
 
-  const leadParagraph = edition.preambleExcerpt[0] ?? '';
-  const secondaryParagraph =
+  const leadParagraph = stripFamilyPrefix(edition.preambleExcerpt[0] ?? '');
+  const secondaryParagraph = stripFamilyPrefix(
     edition.preambleExcerpt[edition.preambleExcerpt.length - 2] ??
-    edition.preambleExcerpt[1] ??
-    '';
+      edition.preambleExcerpt[1] ??
+      ''
+  );
 
   return (
     <div className="bg-[#FAFAFA] dark:bg-[#09090B] transition-colors duration-200">
@@ -117,9 +128,14 @@ export function HomePage() {
             )}
           </div>
 
-          <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight leading-[1.1] text-zinc-950 dark:text-zinc-50 text-balance">
-            {edition.metadata.title}
-          </h1>
+          <div className="space-y-3">
+            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-tight leading-[1.08] text-zinc-950 dark:text-zinc-50 text-balance">
+              {copy.title}
+            </h1>
+            <p className="font-editorial text-lg sm:text-xl text-zinc-500 dark:text-zinc-400">
+              {displayTitle}
+            </p>
+          </div>
 
           {leadParagraph && (
             <p className="font-editorial text-lg sm:text-xl leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
