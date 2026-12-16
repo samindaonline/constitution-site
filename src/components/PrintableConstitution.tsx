@@ -125,15 +125,16 @@ export function PrintableConstitution() {
                 h3: ({ children }) => (
                   <h3 className="text-base font-semibold pt-3 text-zinc-900">{children}</h3>
                 ),
-                p: ({ children }) => <p className="text-zinc-800">{children}</p>,
+                p: ({ children }) => <p className="text-justify text-zinc-800">{children}</p>,
                 ol: ({ children }) => (
                   <ol className="list-decimal pl-6 space-y-1.5 text-zinc-800">{children}</ol>
                 ),
                 ul: ({ children }) => (
                   <ul className="list-disc pl-6 space-y-1 text-zinc-800">{children}</ul>
                 ),
+                li: ({ children }) => <li className="text-justify">{children}</li>,
                 blockquote: ({ children }) => (
-                  <blockquote className="my-5 py-4 px-6 border-y border-zinc-300 bg-zinc-50 italic text-zinc-900">
+                  <blockquote className="my-5 py-4 px-6 border-y border-zinc-300 bg-zinc-50 italic text-justify text-zinc-900">
                     {children}
                   </blockquote>
                 ),

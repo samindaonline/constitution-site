@@ -252,7 +252,7 @@ export function MarkdownRenderer({
           },
           p: ({ children }) => (
             <p
-              className={`text-zinc-700 dark:text-zinc-300 ${
+              className={`text-justify text-zinc-700 dark:text-zinc-300 ${
                 section.category === 'preamble' ? 'first-of-type:editorial-dropcap' : ''
               }`}
             >
@@ -269,9 +269,9 @@ export function MarkdownRenderer({
               {children}
             </ul>
           ),
-          li: ({ children }) => <li className="pl-1">{transformChildren(children)}</li>,
+          li: ({ children }) => <li className="pl-1 text-justify">{transformChildren(children)}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="my-7 sm:my-8 py-5 sm:py-6 px-4 sm:px-8 border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 rounded-md text-base sm:text-lg lg:text-xl italic text-zinc-900 dark:text-zinc-100 leading-relaxed space-y-3">
+            <blockquote className="my-7 sm:my-8 py-5 sm:py-6 px-4 sm:px-8 border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 rounded-md text-base sm:text-lg lg:text-xl italic text-justify text-zinc-900 dark:text-zinc-100 leading-relaxed space-y-3">
               {children}
             </blockquote>
           ),
