@@ -137,7 +137,7 @@ function extractMetadataBlock(rawContent: string, language: LanguageCode): {
       const key = metaMatch[1].trim().toLowerCase();
       const val = metaMatch[2].trim();
       if (key === 'document' || key === 'ලේඛනය') documentLabel = val;
-      else if (key === 'version' || key === 'අනුවාදය') version = val;
+      else if (key === 'version' || key === 'අනුවාදය' || key === 'සංස්කරණය') version = val;
       else if (key === 'status' || key === 'තත්ත්වය') status = val;
       else if (key === 'effective date' || key === 'බලාත්මක දිනය') effectiveDate = val;
       else if (key === 'subject' || key === 'විෂය') subject = val;

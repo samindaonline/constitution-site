@@ -25,7 +25,7 @@ export function PrintableConstitution() {
       <section className="min-h-[245mm] flex flex-col justify-between py-10 border-b border-zinc-300">
         <div className="space-y-6 pt-12 text-center">
           <p className="font-ui text-xs tracking-[0.2em] uppercase text-zinc-500">
-            {edition.metadata.documentLabel} · {isSi ? 'අනුවාදය' : 'Version'}{' '}
+            {edition.metadata.documentLabel} · {isSi ? 'සංස්කරණය' : 'Version'}{' '}
             {edition.metadata.version} · {edition.metadata.status}
           </p>
           <h1 className="text-4xl font-semibold tracking-tight leading-tight text-zinc-950 max-w-xl mx-auto">

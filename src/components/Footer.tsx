@@ -16,7 +16,7 @@ export function Footer() {
           home: 'මුල් පිටුව',
           constitution: 'සංග්‍රහය',
           about: 'පිළිබඳව',
-          version: 'අනුවාදය',
+          version: 'සංස්කරණය',
           effective: 'බලාත්මක දිනය',
           editionSwitch: 'භාෂාව',
           note: 'මෙම පොදු සංස්කරණය සත්‍ය Markdown මූලාශ්‍ර ලේඛනවලින් සෘජුවම ප්‍රකාශයට පත් කෙරේ.',
