@@ -41,7 +41,7 @@ export function AboutPage() {
           </h1>
           <p className="font-editorial text-lg leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
             {isSi
-              ? 'තර්කය, ස්වභාවිකත්වය, ආත්ම ගෞරවය සහ අඛණ්ඩ ස්වයං-පාලනය මත පදනම් වූ ජීවමාන පුද්ගලික රාමුවක් ලෙස මෙම ලේඛනය ප්‍රකාශයට පත් කෙරේ.'
+              ? 'තර්කය, අව්‍යාජත්වය, ආත්ම ගෞරවය සහ අඛණ්ඩ ස්වයං-පාලනය මත පදනම් වූ ජීවමාන පුද්ගලික රාමුවක් ලෙස මෙම ලේඛනය ප්‍රකාශයට පත් කෙරේ.'
               : 'Published as a transparent, living personal charter organizing thought, conduct, governance, and lifelong development under clear normative principles.'}
           </p>
         </header>
@@ -65,7 +65,7 @@ export function AboutPage() {
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
               <dt className="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                {isSi ? 'අනුවාදය සහ තත්ත්වය' : 'Version & Status'}
+                {isSi ? 'සංස්කරණය සහ තත්ත්වය' : 'Version & Status'}
               </dt>
               <dd className="sm:col-span-2 text-sm text-zinc-950 dark:text-zinc-50 tabular-nums">
                 {edition.metadata.version} · {edition.metadata.status}

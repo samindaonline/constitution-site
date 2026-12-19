@@ -25,7 +25,7 @@ export function HomePage() {
         : 'Code of Sam — Public Digital Edition',
     description:
       language === 'si'
-        ? `සෑම්ගේ සංග්‍රහය (${displayTitle}, අනුවාදය ${edition.metadata.version}). පරිච්ඡේද, වගන්ති සහ සම්පූර්ණ පෙළ සෙවුම සමඟ කියවන්න.`
+        ? `සෑම්ගේ සංග්‍රහය (${displayTitle}, සංස්කරණය ${edition.metadata.version}). පරිච්ඡේද, වගන්ති සහ සම්පූර්ණ පෙළ සෙවුම සමඟ කියවන්න.`
         : `Read the Code of Sam (${displayTitle}, Version ${edition.metadata.version}) with structured chapter navigation and full-text search.`,
     lang: language,
   });
@@ -34,7 +34,7 @@ export function HomePage() {
     language === 'si'
       ? {
           title: 'සෑම්ගේ සංග්‍රහය',
-          kicker: `Code of Sam · ${edition.metadata.documentLabel} · අනුවාදය ${edition.metadata.version} · ${edition.metadata.status}`,
+          kicker: `Code of Sam · ${edition.metadata.documentLabel} · සංස්කරණය ${edition.metadata.version} · ${edition.metadata.status}`,
           readCta: 'සෑම්ගේ සංග්‍රහය කියවන්න',
           aboutCta: 'ව්‍යුහය සහ අරමුණ',
           searchCta: 'පෙළ සොයන්න',
