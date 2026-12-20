@@ -38,7 +38,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <p className="font-editorial text-base font-semibold text-zinc-950 dark:text-zinc-50">
-              {labels.brand} · {edition.metadata.author.replace(/Mahamarakkalage\s+/gi, '').replace(/මහාමාරක්කලගේ\s+/g, '')}
+              {labels.brand} · {edition.metadata.author.replace(/Mahamarakkalage\s+/gi, '').replace(/^[^\s]+ග[ෙේ]\s+/, '')}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{edition.metadata.documentLabel}</span>

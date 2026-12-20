@@ -124,8 +124,15 @@ function extractMetadataBlock(rawContent: string, language: LanguageCode): {
         const authorMatch = candidate.match(/Personal Constitution of\s+(.+)$/i);
         if (authorMatch) {
           author = authorMatch[1].trim();
-        } else if (language === 'si' && candidate.includes('ගේ')) {
-          author = candidate.split('ගේ')[0].trim();
+        } else if (language === 'si') {
+          const siTitleSuffix = /\s*ගේ\s+පුද්ගලික\s+ආණ්ඩුක්‍රම\s+ව්‍යවස්ථාව\s*$/;
+          const stripped = candidate.replace(siTitleSuffix, '').trim();
+          if (stripped && stripped !== candidate) {
+            author = stripped;
+          } else {
+            const lastGe = candidate.lastIndexOf('ගේ');
+            if (lastGe > 0) author = candidate.slice(0, lastGe).trim();
+          }
         }
         firstContentLine = i + 1;
         continue;

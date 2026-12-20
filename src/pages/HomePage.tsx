@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from '@/src/store';
 import { openExportModal, openSearch, setLanguage } from '@/src/store/uiSlice';
 
 function stripFamilyPrefix(text: string): string {
-  return text.replace(/Mahamarakkalage\s+/gi, '').replace(/මහාමාරක්කලගේ\s+/g, '');
+  return text.replace(/Mahamarakkalage\s+/gi, '').replace(/^[^\s]+ග[ෙේ]\s+/, '');
 }
 
 export function HomePage() {
